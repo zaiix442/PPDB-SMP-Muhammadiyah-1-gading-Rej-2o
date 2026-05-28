@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran SMP Muhammadiyah 1 Gading Rejo</title>
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; }
+
+        /* --- WARNA UTAMA --- */
+        :root {
+            --primary: #16a34a; /* Hijau Muhammadiyah */
+            --dark: #14532d;
+            --light: #dcfce7;
+            --white: #ffffff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .school-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: #4b5563;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(20, 83, 45, 0.9), rgba(20, 83, 45, 0.85)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #bbf7d0;
+        }
+
+        .btn-registration {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-registration:hover {
+            background-color: #15803d;
+            transform: translateY(-3px);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        .section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: auto;
+            border-radius: 2px;
+        }
+
+        /* --- TENTANG KAMI --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #4b5563;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* --- JURUSAN / KELEBIHAN --- */
+        .features {
+            background-color: var(--light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* --- SYARAT PENDAFTARAN --- */
+        .requirements-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+
+        .req-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #374151;
+        }
+
+        .req-list li:last-child { border-bottom: none; }
+
+        .check-icon {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- CONTACT / FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: auto;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #bbf7d0;
+        }
+
+        .footer-col p, .footer-col li {
+            color: #d1d5db;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* --- FLOATING WHATSAPP --- */
+        .float-wa {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            color: white;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .float-wa:hover {
+            background-color: #20b857;
+            transform: scale(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 2.2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">M</div>
+            <div class="school-name">SMP Muhammadiyah 1<br>Gading Rejo</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#pendaftaran">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <h1>Penerimaan Peserta Didik Baru</h1>
+            <h2>Tahun Ajaran 2024 / 2025</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Momentum terbaik untuk masa depan brillante. daftar sekarang di SMP Muhammadiyah 1 Gading Rejo, sekolah terbaik dengan kurikulum Islami modern.
+            </p>
+            <a href="#pendaftaran" class="btn-registration">Daftar Sekarang &#8594;</a>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section class="section" id="tentang">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-title" style="text-align: left;">
+                    <div class="line" style="margin: 0;"></div>
+                </div>
+                <h3>Menjadi Sekolah Islami Berkarakter</h3>
+                <p>
+                    SMP Muhammadiyah 1 Gading Rejo merupakan sekolah menengah pertama di bawah Majelis Pendidikan Dasar dan Menengah (PD-Dasar) Pimpinan Daerah Muhammadiyah kabupaten Gading Rejo. Kami berkomitmen mencetak generasi Qurani yang berakhlakul karimah, cerdas, dan berprestasi.
+                </p>
+                <p>
+                    Dengan fasilitas lengkap dan tenaga pengajar professional, kami siap mendukung proses belajar mengajar yang optimal bagi putra-putri Anda.
+                </p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80" alt="Gedung Sekolah">
+            </div>
+        </div>
+    </section>
+
+    <!-- Kelebihan Sekolah -->
+    <section class="section features">
+        <div class="section-title">
+            <h2>Mengapa Memilih Kami?</h2>
+            <div class="line"></div>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h4>Kurikulum Nasional Plus</h4>
+                <p>Menerapkan kurikulum pemerintah dengan penguatan Al-Islam, Kemuhammadiyahan, dan Ipsm.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h4>Guru Professional</h4>
+                <p>Tenaga pengajar berkompeten dan tersertifikasi dengan metode pembelajaran tuntas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h4>Fokus Berprestasi</h4>
+                <p>Program akademik dan non-akademik untuk mengembangkan potensi siswa.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h4>Lingkungan Nyaman</h4>
+                <p>Fasilitas lengkap, asrama sehat, dan pengawasan optimal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syarat Pendaftaran -->
+    <section class="section" id="pendaftaran">
+        <div class="section-title">
+            <h2>Syarat Pendaftaran</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div style="max-width: 800px; margin: auto;">
+            <div class="requirements-container">
+                <h3 style="margin-bottom: 20px; color: var(--dark);">Persyaratan Administrasi</h3>
+                <ul class="req-list">
+                    <li><span class="check-icon">✓</span> Fotokopi Akta Kelahiran (2 Lembar)</li>
+                    <li><span class="check-icon">✓</span> Fotokopi Kartu Keluarga (KK)</li>
+                    <li><span class="check-icon">✓</span> Fotokopi NISN (Nomor Induk Siswa Nasional)</li>
+                    <li><span class="check-icon">✓</span> PAS Photo Background Merah (3x4) : 3 Lembar</li>
+                    <li><span class="check-icon">✓</span> Fotokopi Raport Semester 1-5</li>
+                    <li><span class="check-icon">✓</span> Surat Keterangan Tidak Mampu (SKTM) - Jika ada</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <h3 style="margin-bottom: 20px;">Tertarik Daftar? Hubungi Kami!</h3>
+                <!-- GANTI NOMOR WA DENGAN NOMOR SEKOLAH ANDA -->
+                <a href="https://wa.me/62881024339578?text=Halo%20pak%2C%20saya%20ingin%20mendaftarkan%20anak%20ke%20SMP%20Muhammadijah%201%20Gading%20Rejo" class="btn-registration" target="_blank">Chat WhatsApp &#128172;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>SMP Muhammadiyah 1 Gading Rejo</h4>
+                <p>Membentuk generasi Qurani yang berakhlakul karimah, cerdas, dan berprestasi.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak Kami</h4>
+                <ul>
+                    <li class="contact-item">📍 Jl. Raya Gading Rejo, Kec.Gading Rejo, Kab.Pringsewu</li>
+                    <li class="contact-item">📞 (0271) 1234567</li>
+                    <li class="contact-item">📧 zaiidaan4567@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Link Cepat</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Profil Sekolah</a></li>
+                    <li><a href="#pendaftaran">Cara Daftar</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 SMP Muhammadiyah 1 Gading Rejo. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <!-- GANTI NO WA -->
+    <a href="https://wa.me/62881024339578" class="float-wa" target="_blank" title="Hubungi Kami via WhatsApp">
+        &#128172;
+    </a>
+
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
